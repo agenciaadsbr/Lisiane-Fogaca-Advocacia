@@ -10,13 +10,26 @@
 
   gtag('config', 'AW-18538949355');
 </script>
-  <!-- Event snippet for LEAD ADSBR conversion page -->
+  <!-- Event snippet for LEAD ADSBR conversion page
+       Dispara só quando a pessoa chegou pelo formulário, uma vez por lead.
+       Recarregar ou abrir /redirect direto não conta conversão.
+       transaction_id = ID do lead, para o Google descartar duplicatas. -->
 <script>
-  gtag('event', 'conversion', {
+  (function () {
+    var leadId = null, sent = null;
+    try {
+      leadId = sessionStorage.getItem('lp_lead_id');
+      sent = sessionStorage.getItem('lp_gads_sent');
+    } catch (e) {}
+    if (!leadId || leadId === sent) return;
+    try { sessionStorage.setItem('lp_gads_sent', leadId); } catch (e) {}
+    gtag('event', 'conversion', {
       'send_to': 'AW-18538949355/3D9sCIa79qsdEOvVh4hF',
       'value': 1.0,
-      'currency': 'BRL'
-  });
+      'currency': 'BRL',
+      'transaction_id': leadId
+    });
+  })();
 </script>
 
 <meta charset="utf-8">
@@ -99,9 +112,10 @@
   wa.href = ready ? url : '#';
   if (!ready) console.warn('[LP] Configure WHATSAPP_NUMBER em /assets/js/config.js');
 
-  // Evento de conversão (Pixel), uma vez por sessão
-  if (window.LP && nome && !window.LP.read('lp_lead_tracked')) {
-    window.LP.store('lp_lead_tracked', '1');
+  // Evento de conversão (Pixel), uma vez por lead
+  var leadId = window.LP && window.LP.read('lp_lead_id');
+  if (window.LP && leadId && window.LP.read('lp_pixel_sent') !== leadId) {
+    window.LP.store('lp_pixel_sent', leadId);
     window.LP.pixel('Lead');
   }
 

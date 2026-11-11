@@ -66,9 +66,18 @@
   });
   nome.addEventListener('input', function () { if (tried) validate(); });
 
+  function newLeadId() {
+    try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
+    return 'lf-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+  }
+
   function goRedirect(n) {
     var first = n.split(' ')[0];
-    if (window.LP) window.LP.store('lp_lead_nome', first);
+    if (window.LP) {
+      window.LP.store('lp_lead_nome', first);
+      // ID único deste envio: a /redirect só conta a conversão uma vez por lead
+      window.LP.store('lp_lead_id', newLeadId());
+    }
     location.href = '/redirect';
   }
 
