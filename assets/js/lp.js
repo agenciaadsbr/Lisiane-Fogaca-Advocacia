@@ -77,6 +77,8 @@
       window.LP.store('lp_lead_nome', first);
       // ID único deste envio: a /redirect só conta a conversão uma vez por lead
       window.LP.store('lp_lead_id', newLeadId());
+      // Tema da LP de origem: a /redirect adapta o texto e a mensagem do WhatsApp
+      window.LP.store('lp_tema', window.LP_PAGE || '');
     }
     location.href = '/redirect';
   }

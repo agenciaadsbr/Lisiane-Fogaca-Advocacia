@@ -24,7 +24,21 @@ window.LP_CONFIG = {
   // Segundos até abrir o WhatsApp automaticamente na /redirect
   REDIRECT_SECONDS: 5,
 
+  // Outras LPs do mesmo site. Cada uma grava visitas/leads com o próprio SITE
+  // e personaliza a /redirect (texto e mensagem do WhatsApp).
+  PAGINAS: {
+    ir: {
+      SITE: 'lisiane-fogaca-ir',
+      NOME: 'Isenção de IR',
+      URL: '/isencao-imposto-de-renda',
+      WHATSAPP_MESSAGE: 'Olá! Vim do Google, me chamo {nome} e preenchi o formulário sobre isenção de Imposto de Renda. Gostaria de falar sobre meu caso.',
+      REDIRECT_TEXT: 'Agora é só continuar a conversa pelo WhatsApp. Conte qual é o diagnóstico, desde quando, e se o Imposto de Renda ainda é descontado do benefício.'
+    }
+  },
+
   // Painel /dashboard
+  DASHBOARD_SITES: ['lisiane-fogaca', 'lisiane-fogaca-ir'],
+  LP_NAMES: { 'lisiane-fogaca': 'Bancos digitais', 'lisiane-fogaca-ir': 'Isenção de IR' },
   DASHBOARD_TITLE: 'LISIANE FOGAÇA ADVOCACIA',
   DASHBOARD_LOGIN_EMAIL: 'admin@lisiane-fogaca.adsbr.internal',
   DASHBOARD_USER: 'Admin',

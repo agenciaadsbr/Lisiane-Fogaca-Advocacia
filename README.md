@@ -5,6 +5,7 @@ Site estático (HTML/CSS/JS puro, sem build) pronto para GitHub + Vercel.
 | Rota | Arquivo | O que faz |
 |---|---|---|
 | `/` | `index.html` | Landing page. Registra 1 visita por carregamento e salva o lead do formulário |
+| `/isencao-imposto-de-renda` | `isencao-imposto-de-renda.html` | LP de Isenção de IR por doença grave. Grava com `site = lisiane-fogaca-ir` |
 | `/redirect` | `redirect.html` | Página de obrigado. Dispara o evento `Lead` do Pixel (se configurado) e abre o WhatsApp após 5 s |
 | `/dashboard` | `dashboard.html` | Painel de leads com login (Supabase Auth + RLS) |
 
@@ -52,3 +53,10 @@ assets/
 ```
 
 Conteúdo em conformidade com o Provimento 205/2021 da OAB: sem promessa de resultado ou prazo.
+
+## LP de Isenção de IR
+
+- Configuração em `PAGINAS.ir` no `assets/js/config.js`: `SITE` próprio (`lisiane-fogaca-ir`), texto da /redirect e mensagem do WhatsApp.
+- A página define `window.LP_PAGE = 'ir'`; o formulário guarda o tema na sessão e a /redirect usa o texto e a mensagem dessa LP.
+- O painel lê as duas LPs (`DASHBOARD_SITES`) e mostra os nomes de `LP_NAMES`. O login `Admin` tem acesso aos dois `site` em `lp_acessos`.
+- A conversão do Google Ads é a mesma (LEAD ADSBR, na /redirect).

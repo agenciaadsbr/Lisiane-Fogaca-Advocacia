@@ -179,7 +179,8 @@ td.muted{color:var(--tx-2)}
 <script>
 (function () {
   var C = window.LP_CONFIG;
-  var SITES = [C.SITE];
+  var SITES = (C.DASHBOARD_SITES && C.DASHBOARD_SITES.length) ? C.DASHBOARD_SITES : [C.SITE];
+  function lpName(s) { return (C.LP_NAMES && C.LP_NAMES[s]) || s || '—'; }
   var TZ = 'America/Sao_Paulo';
   var sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
 
@@ -355,7 +356,7 @@ td.muted{color:var(--tx-2)}
     if (!keys.length) { emptyRow(tb, 4, 'Nenhum dado encontrado.'); return; }
     keys.forEach(function (k) {
       var tr = document.createElement('tr');
-      cell(tr, k); cell(tr, nf.format(agg[k].v), 'num'); cell(tr, nf.format(agg[k].l), 'num'); cell(tr, pctTxt(agg[k].l, agg[k].v), 'num');
+      cell(tr, lpName(k)); cell(tr, nf.format(agg[k].v), 'num'); cell(tr, nf.format(agg[k].l), 'num'); cell(tr, pctTxt(agg[k].l, agg[k].v), 'num');
       tb.appendChild(tr);
     });
   }
@@ -391,7 +392,7 @@ td.muted{color:var(--tx-2)}
       var tr = document.createElement('tr');
       cell(tr, r.nome || '—');
       cell(tr, phoneFmt(r.whatsapp), 'muted');
-      cell(tr, r.site || '—', 'muted');
+      cell(tr, lpName(r.site), 'muted');
       var td = document.createElement('td'); var tg = document.createElement('span'); tg.className = 'tag'; tg.textContent = r.origem || 'direto'; tg.title = r.origem || 'direto'; td.appendChild(tg); tr.appendChild(td);
       cell(tr, fmtFull.format(new Date(r.created_at)), 'muted');
       var ta = document.createElement('td'); var a = document.createElement('a');
@@ -412,7 +413,7 @@ td.muted{color:var(--tx-2)}
   $('csv').addEventListener('click', function () {
     var rows = filteredLeads();
     var lines = [['Nome', 'WhatsApp', 'LP', 'Origem', 'Data'].map(csvEsc).join(';')];
-    rows.forEach(function (r) { lines.push([r.nome, phoneFmt(r.whatsapp), r.site, r.origem, fmtFull.format(new Date(r.created_at))].map(csvEsc).join(';')); });
+    rows.forEach(function (r) { lines.push([r.nome, phoneFmt(r.whatsapp), lpName(r.site), r.origem, fmtFull.format(new Date(r.created_at))].map(csvEsc).join(';')); });
     var blob = new Blob(['﻿' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
     var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
     a.download = 'leads-' + C.SITE + '-' + $('f-de').value + '_a_' + $('f-ate').value + '.csv';
