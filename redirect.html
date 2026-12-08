@@ -83,7 +83,7 @@
       <div class="fade" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; font-size: 14px; color: #66616A; animation-delay: .9s">
         <span>Atendimento 100% online</span>
         <span aria-hidden="true" class="sep" style="color: #C9A9B4">·</span>
-        <span>SP, RJ, BA, PE e CE</span>
+        <span id="rd-estados">SP, RJ, BA, PE e CE</span>
       </div>
 
       <a class="back fade" id="rd-back" href="/" style="animation-delay: 1s">
@@ -111,6 +111,7 @@
   if (pg) {
     if (pg.REDIRECT_TEXT) document.getElementById('rd-txt').textContent = pg.REDIRECT_TEXT;
     if (pg.URL) document.getElementById('rd-back').setAttribute('href', pg.URL);
+    if (pg.ESTADOS) document.getElementById('rd-estados').textContent = pg.ESTADOS;
   }
   var text = String((pg && pg.WHATSAPP_MESSAGE) || C.WHATSAPP_MESSAGE || '').replace('{nome}', nome || '').replace(/\s+/g, ' ').trim();
   var url = 'https://wa.me/' + num + '?text=' + encodeURIComponent(text);

@@ -31,6 +31,7 @@ window.LP_CONFIG = {
       SITE: 'lisiane-fogaca-ir',
       NOME: 'Isenção de IR',
       URL: '/isencao-imposto-de-renda',
+      ESTADOS: 'RS, SC e PR',
       WHATSAPP_MESSAGE: 'Olá! Vim do Google, me chamo {nome} e preenchi o formulário sobre isenção de Imposto de Renda. Gostaria de falar sobre meu caso.',
       REDIRECT_TEXT: 'Agora é só continuar a conversa pelo WhatsApp. Conte qual é o diagnóstico, desde quando, e se o Imposto de Renda ainda é descontado do benefício.'
     }
